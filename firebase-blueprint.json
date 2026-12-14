@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user display profile and preferred session view mode",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "preferredMode": { "type": "string", "enum": ["USER", "ADMIN", "GUEST"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "preferredMode", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Construction site project owned by a user and optionally viewable by guests",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "clientName": { "type": "string" },
+        "picName": { "type": "string" },
+        "description": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["AKTIF", "SELESAI", "DITUNDA"] },
+        "overallProgressPercent": { "type": "number" },
+        "previousWeekPercent": { "type": "number" },
+        "currentWeekPercent": { "type": "number" },
+        "latestThursdayCutoff": { "type": "string" },
+        "latestBillingStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "ownerName", "name", "location", "clientName", "picName",
+        "description", "publicProject", "status", "overallProgressPercent",
+        "previousWeekPercent", "currentWeekPercent", "latestThursdayCutoff",
+        "latestBillingStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "SpkDocument": {
+      "title": "SpkDocument",
+      "description": "Surat Perintah Kerja (SPK) contract and scope record",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "spkNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "contractorName": { "type": "string" },
+        "scopeOfWork": { "type": "string" },
+        "contractValue": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "AKTIF", "SELESAI"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "spkNumber", "title",
+        "contractorName", "scopeOfWork", "contractValue", "startDate", "endDate",
+        "status", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "ProjectWorker": {
+      "title": "ProjectWorker",
+      "description": "Site personnel: Penanggung Jawab, Mandor, and Pekerja (Tukang/Kenek)",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["PENANGGUNG_JAWAB", "MANDOR", "PEKERJA"] },
+        "workerStatus": { "type": "string", "enum": ["TUKANG", "KENEK", "MANDOR", "PENANGGUNG_JAWAB"] },
+        "workArea": { "type": "string" },
+        "activeStatus": { "type": "string", "enum": ["AKTIF", "LIBUR", "SELESAI"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "name", "role",
+        "workerStatus", "workArea", "activeStatus", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "OknamItem": {
+      "title": "OknamItem",
+      "description": "Opname work item grouped by category for Thursday weekly & monthly progress calculation",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "groupName": { "type": "string" },
+        "itemName": { "type": "string" },
+        "unit": { "type": "string" },
+        "targetVolume": { "type": "number" },
+        "previousWeekVolume": { "type": "number" },
+        "currentWeekVolume": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "weightPercent": { "type": "number" },
+        "thursdayCutoffKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "groupName", "itemName", "unit",
+        "targetVolume", "previousWeekVolume", "currentWeekVolume", "unitPrice",
+        "weightPercent", "thursdayCutoffKey", "monthKey", "createdAt", "updatedAt"
+      ]
+    },
+    "WeeklyRecap": {
+      "title": "WeeklyRecap",
+      "description": "Automatic Thursday closing weekly progress recap derived from Oknam items",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "thursdayDate": { "type": "string" },
+        "weekLabel": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "previousWeekPercent": { "type": "number" },
+        "currentWeekPercent": { "type": "number" },
+        "cumulativePercent": { "type": "number" },
+        "totalItemsCount": { "type": "number" },
+        "totalOpnameValue": { "type": "number" },
+        "closed": { "type": "boolean" },
+        "groupSummaryText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "thursdayDate", "weekLabel",
+        "monthKey", "previousWeekPercent", "currentWeekPercent", "cumulativePercent",
+        "totalItemsCount", "totalOpnameValue", "closed", "groupSummaryText",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "MonthlyRecap": {
+      "title": "MonthlyRecap",
+      "description": "Automatic monthly progress recap aggregated from Thursday weekly recaps",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "monthKey": { "type": "string" },
+        "monthLabel": { "type": "string" },
+        "monthlyDeltaPercent": { "type": "number" },
+        "cumulativePercent": { "type": "number" },
+        "thursdayClosingCount": { "type": "number" },
+        "totalOpnameValue": { "type": "number" },
+        "groupSummaryText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "monthKey", "monthLabel",
+        "monthlyDeltaPercent", "cumulativePercent", "thursdayClosingCount",
+        "totalOpnameValue", "groupSummaryText", "createdAt", "updatedAt"
+      ]
+    },
+    "BillingSubmission": {
+      "title": "BillingSubmission",
+      "description": "Progress billing submission and editable approval status",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "billingNumber": { "type": "string" },
+        "termName": { "type": "string" },
+        "progressPercent": { "type": "number" },
+        "amount": { "type": "number" },
+        "submittedDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "DIAJUKAN", "VERIFIKASI", "DISETUJUI", "DIBAYAR", "DITOLAK"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "billingNumber", "termName",
+        "progressPercent", "amount", "submittedDate", "status", "notes",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Shopdrawing": {
+      "title": "Shopdrawing",
+      "description": "Uploaded PDF/JPG shopdrawing metadata and vector highlighter/text annotations",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "title": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string", "enum": ["PDF", "JPG"] },
+        "localFileUri": { "type": "string" },
+        "pageCount": { "type": "number" },
+        "strokes": { "type": "array" },
+        "textAnnotations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "ownerId", "publicProject", "title", "fileName",
+        "fileType", "localFileUri", "pageCount", "strokes", "textAnnotations",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "GuestComment": {
+      "title": "GuestComment",
+      "description": "Guest comment on a public project triggering owner-only floating popup notifications",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "projectName": { "type": "string" },
+        "projectOwnerId": { "type": "string" },
+        "publicProject": { "type": "boolean" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["TAMU", "USER", "ADMIN"] },
+        "message": { "type": "string" },
+        "readByOwner": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "projectId", "projectName", "projectOwnerId", "publicProject",
+        "authorUid", "authorName", "authorRole", "message", "readByOwner",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Construction projects"
+    },
+    "/projects/{projectId}/spks/{spkId}": {
+      "schema": { "$ref": "#/entities/SpkDocument" },
+      "description": "Project SPK contracts"
+    },
+    "/projects/{projectId}/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/ProjectWorker" },
+      "description": "Project Penanggung Jawab, Mandor, and Pekerja (Tukang/Kenek)"
+    },
+    "/projects/{projectId}/oknam_items/{itemId}": {
+      "schema": { "$ref": "#/entities/OknamItem" },
+      "description": "Grouped opname work items"
+    },
+    "/projects/{projectId}/weekly_recaps/{recapId}": {
+      "schema": { "$ref": "#/entities/WeeklyRecap" },
+      "description": "Thursday closing weekly progress recaps"
+    },
+    "/projects/{projectId}/monthly_recaps/{recapId}": {
+      "schema": { "$ref": "#/entities/MonthlyRecap" },
+      "description": "Monthly progress recaps"
+    },
+    "/projects/{projectId}/billings/{billingId}": {
+      "schema": { "$ref": "#/entities/BillingSubmission" },
+      "description": "Progress billing submissions"
+    },
+    "/projects/{projectId}/shopdrawings/{drawingId}": {
+      "schema": { "$ref": "#/entities/Shopdrawing" },
+      "description": "Shopdrawings with vector highlighter & text markups"
+    },
+    "/guest_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/GuestComment" },
+      "description": "Guest comments on projects for owner bubble notifications"
+    }
+  }
+}

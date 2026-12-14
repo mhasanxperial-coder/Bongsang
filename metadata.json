@@ -1,0 +1,6 @@
+{
+  "name": "Site Manager BNB",
+  "description": "Aplikasi manajemen proyek konstruksi Site Manager BNB untuk mengelola SPK, penanggung jawab & pekerja, opname, rekap mingguan/bulanan, tagihan, shopdrawing dengan anotasi, dan rekapan keseluruhan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
